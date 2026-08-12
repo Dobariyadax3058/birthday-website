@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Happy Birthday Bubu ❤️</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- MUSIC -->
+  <audio id="birthdayMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+
+  <!-- 1. WELCOME -->
+  <section class="screen intro active" id="intro">
+
+    <div class="intro-content">
+
+      <p>POV: one night, one laptop, one birthday surprise.</p>
+
+      <h1>
+        Someone made<br>
+        <span>something special</span><br>
+        for you.
+      </h1>
+
+      <button onclick="showScreen('passcode')">
+        Open the surprise
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- 2. PASSWORD -->
+  <section class="screen passcode" id="passcode">
+
+    <div class="polaroid">
+
+      <img src="photo.webp" alt="Birthday Photo">
+
+      <p>
+        Happy Birthday!<br>
+        <b>Bubu</b>
+      </p>
+
+    </div>
+
+
+    <div class="lock-box">
+
+      <div class="lock">🔒</div>
+
+      <p>ENTER A PASSCODE</p>
+
+      <div class="dots">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+
+      <div class="keypad">
+
+        <button onclick="pressKey('1')">1</button>
+        <button onclick="pressKey('2')">2</button>
+        <button onclick="pressKey('3')">3</button>
+
+        <button onclick="pressKey('4')">4</button>
+        <button onclick="pressKey('5')">5</button>
+        <button onclick="pressKey('6')">6</button>
+
+        <button onclick="pressKey('7')">7</button>
+        <button onclick="pressKey('8')">8</button>
+        <button onclick="pressKey('9')">9</button>
+
+        <button onclick="clearCode()">×</button>
+        <button onclick="pressKey('0')">0</button>
+        <button onclick="backspace()">⌫</button>
+
+      </div>
+
+      <small>Hint: the birthday date ❤️</small>
+
+      <div id="error"></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- 3. ENVELOPE -->
+  <section class="screen envelope" id="envelope">
+
+    <div class="letter">
+
+      <h2>
+        Happy Birthday!<br>
+        <span>Bubu</span>
+      </h2>
+
+      <button
+        class="envelope-btn"
+        onclick="showScreen('message')"
+      >
+        💌
+
+        <small>
+          There is a little something inside...
+        </small>
+
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- 4. BIRTHDAY MESSAGE -->
+  <section class="screen message" id="message">
+
+    <div class="message-card">
+
+      <img src="photo.webp" alt="Birthday Photo">
+
+      <div>
+
+        <p class="script">
+          For you, on your special day
+        </p>
+
+        <h2>
+          Happy Birthday, Bubu 🎂
+        </h2>
+
+        <p>
+          Another year, another reason to celebrate you.
+          I hope today brings you happiness, laughter and
+          everything you deserve.
+        </p>
+
+        <p>
+          You make the world a little more beautiful
+          just by being in it. ❤️
+        </p>
+
+        <button onclick="showScreen('memories')">
+          Continue ❤️
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- 5. MEMORIES -->
+  <section class="screen memories" id="memories">
+
+    <div class="memories-content">
+
+      <p class="script">
+        A few little memories...
+      </p>
+
+      <h2>
+        Some moments are<br>
+        worth keeping forever ❤️
+      </h2>
+
+
+      <div class="memory-grid">
+
+        <div class="memory-card">
+          <img src="photo.webp" alt="Memory">
+          <p>One beautiful moment</p>
+        </div>
+
+        <div class="memory-card">
+          <img src="photo.webp" alt="Memory">
+          <p>One beautiful smile</p>
+        </div>
+
+        <div class="memory-card">
+          <img src="photo.webp" alt="Memory">
+          <p>One unforgettable day</p>
+        </div>
+
+      </div>
+
+
+      <button onclick="showScreen('special')">
+        Next ❤️
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- 6. SPECIAL MESSAGE -->
+  <section class="screen special" id="special">
+
+    <div class="special-card">
+
+      <p class="script">
+        A little message for you
+      </p>
+
+      <h2>
+        You are special.
+      </h2>
+
+      <p>
+        I hope this new year of your life brings
+        you countless reasons to smile.
+      </p>
+
+      <p>
+        Keep dreaming, keep smiling and keep being
+        the wonderful person you are.
+      </p>
+
+      <p>
+        No matter where life takes you,
+        always remember that you deserve happiness.
+      </p>
+
+      <div class="heart">
+        ❤️
+      </div>
+
+      <button onclick="showScreen('wish')">
+        One last surprise
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- 7. CAKE -->
+  <section class="screen wish" id="wish">
+
+    <p class="script">
+      ✦ Make a Wish ✦
+    </p>
+
+
+    <div class="cake">
+
+      <div class="flame flame1"></div>
+      <div class="flame flame2"></div>
+      <div class="flame flame3"></div>
+
+      <div class="candle candle1"></div>
+      <div class="candle candle2"></div>
+      <div class="candle candle3"></div>
+
+      <div class="cake-top"></div>
+
+      <div class="cake-body">
+        ❤️ ❤️ ❤️
+      </div>
+
+      <div class="plate"></div>
+
+    </div>
+
+
+    <h2>
+      Close your eyes and make a wish.
+    </h2>
+
+    <p class="final">
+      Something beautiful is waiting for you. ❤️
+    </p>
+
+    <button
+      class="replay"
+      onclick="showScreen('final')"
+    >
+      I made my wish
+    </button>
+
+  </section>
+
+
+  <!-- 8. FINAL -->
+  <section class="screen final-screen" id="final">
+
+    <div class="final-content">
+
+      <p class="script">
+        And finally...
+      </p>
+
+      <h1>
+        HAPPY<br>
+        <span>BIRTHDAY</span>
+      </h1>
+
+      <h2>
+        Bubu ❤️
+      </h2>
+
+      <p>
+        May this year be filled with
+        love, laughter, adventures and
+        beautiful memories.
+      </p>
+
+      <p class="final-love">
+        You deserve the very best. 🎂❤️
+      </p>
+
+      <button
+        class="replay"
+        onclick="showScreen('intro')"
+      >
+        Replay
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>

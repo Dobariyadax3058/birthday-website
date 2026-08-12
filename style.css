@@ -1,0 +1,858 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background: #080606;
+  color: white;
+  overflow-x: hidden;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+
+/* =========================
+   COMMON SCREEN
+========================= */
+
+.screen {
+  position: fixed;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+
+  padding: 30px;
+
+  overflow-y: auto;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: scale(1.04);
+
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease,
+    visibility 0.7s;
+}
+
+.screen.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+
+/* =========================
+   INTRO
+========================= */
+
+.intro {
+  background:
+    radial-gradient(circle at 50% 45%, #291919, #100909 50%, #050404);
+}
+
+.intro::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(circle at 20% 20%, #e8b75f18 0 2px, transparent 3px),
+    radial-gradient(circle at 80% 30%, #ffffff12 0 2px, transparent 3px),
+    radial-gradient(circle at 40% 80%, #e8b75f12 0 2px, transparent 3px);
+
+  background-size: 180px 180px;
+}
+
+.intro-content {
+  position: relative;
+  z-index: 2;
+
+  width: min(850px, 90vw);
+
+  text-align: center;
+}
+
+.intro-content > p {
+  color: #e8b75f;
+
+  font-size: 17px;
+
+  letter-spacing: 1px;
+
+  margin-bottom: 30px;
+}
+
+.intro h1 {
+  font-family: "Playfair Display", serif;
+
+  font-size: clamp(42px, 7vw, 82px);
+
+  line-height: 1.05;
+
+  margin-bottom: 45px;
+}
+
+.intro h1 span {
+  color: #e8b75f;
+
+  font-style: italic;
+}
+
+.intro button,
+.message button,
+.memories button,
+.special button {
+  background: #e8b75f;
+
+  color: #321b1b;
+
+  padding: 15px 30px;
+
+  border-radius: 50px;
+
+  font-weight: 700;
+
+  transition: 0.3s;
+}
+
+.intro button:hover,
+.message button:hover,
+.memories button:hover,
+.special button:hover {
+  transform: translateY(-4px);
+
+  box-shadow: 0 12px 35px #0007;
+}
+
+
+/* =========================
+   PASSWORD
+========================= */
+
+.passcode {
+  background:
+    radial-gradient(circle at 20% 50%, #c94d51, #8c252b 70%);
+  
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: clamp(50px, 10vw, 140px);
+}
+
+
+/* POLAROID */
+
+.polaroid {
+  width: min(310px, 35vw);
+
+  padding: 14px 14px 28px;
+
+  background: #fff8e9;
+
+  color: #542727;
+
+  text-align: center;
+
+  transform: rotate(-5deg);
+
+  box-shadow: 0 30px 70px #3c0d0d99;
+}
+
+.polaroid img {
+  display: block;
+
+  width: 100%;
+
+  aspect-ratio: 1;
+
+  object-fit: cover;
+}
+
+.polaroid p {
+  font-family: "Playfair Display", serif;
+
+  font-style: italic;
+
+  font-size: 20px;
+
+  margin-top: 13px;
+}
+
+
+/* LOCK */
+
+.lock-box {
+  width: 280px;
+
+  text-align: center;
+}
+
+.lock {
+  font-size: 25px;
+
+  margin-bottom: 10px;
+}
+
+.lock-box > p {
+  font-size: 10px;
+
+  letter-spacing: 3px;
+
+  opacity: .8;
+}
+
+.dots {
+  display: flex;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  margin: 17px 0 20px;
+}
+
+.dots span {
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+
+  border: 1px solid #fff8;
+
+  transition: .25s;
+}
+
+.dots span.active {
+  background: white;
+
+  box-shadow: 0 0 12px white;
+}
+
+.keypad {
+  display: grid;
+
+  grid-template-columns: repeat(3, 56px);
+
+  justify-content: center;
+
+  gap: 11px;
+}
+
+.keypad button {
+  width: 56px;
+  height: 56px;
+
+  border-radius: 50%;
+
+  background: #ffffff18;
+
+  color: white;
+
+  border: 1px solid #ffffff25;
+
+  font-size: 16px;
+
+  transition: .2s;
+}
+
+.keypad button:hover {
+  background: #ffffff35;
+
+  transform: scale(1.07);
+}
+
+.lock-box small {
+  display: block;
+
+  margin-top: 20px;
+
+  opacity: .55;
+
+  font-size: 11px;
+}
+
+#error {
+  height: 20px;
+
+  margin-top: 5px;
+
+  color: #ffd3d3;
+
+  font-size: 12px;
+}
+
+
+/* =========================
+   ENVELOPE
+========================= */
+
+.envelope {
+  background:
+    radial-gradient(circle, #c94a4e, #8d252b);
+}
+
+.letter {
+  width: min(530px, 90vw);
+
+  padding: 65px 35px;
+
+  background: linear-gradient(135deg, #fffaf0, #f8ead2);
+
+  color: #542525;
+
+  text-align: center;
+
+  box-shadow: 0 30px 90px #3d0d0d99;
+}
+
+.letter h2 {
+  font-family: "Playfair Display", serif;
+
+  font-size: 35px;
+
+  font-style: italic;
+
+  margin-bottom: 40px;
+}
+
+.letter h2 span {
+  font-size: 46px;
+
+  color: #9d3035;
+}
+
+.envelope-btn {
+  background: transparent;
+
+  color: #8d292e;
+
+  display: grid;
+
+  justify-items: center;
+
+  gap: 10px;
+
+  margin: auto;
+
+  font-size: 92px;
+
+  transition: .3s;
+}
+
+.envelope-btn:hover {
+  transform: translateY(-8px);
+}
+
+.envelope-btn small {
+  font-size: 12px;
+
+  opacity: .65;
+}
+
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message {
+  background:
+    radial-gradient(circle at 15% 20%, #d15a5d, #8e282e 70%);
+}
+
+.message-card {
+  width: min(900px, 92vw);
+
+  display: grid;
+
+  grid-template-columns: 270px 1fr;
+
+  gap: 55px;
+
+  align-items: center;
+
+  padding: 45px;
+
+  background: #fff8e9;
+
+  color: #4a2020;
+
+  box-shadow: 0 35px 100px #3a0b0d99;
+}
+
+.message-card img {
+  width: 100%;
+
+  aspect-ratio: 1;
+
+  object-fit: cover;
+
+  box-shadow: 0 15px 35px #0004;
+}
+
+.script {
+  font-family: "Playfair Display", serif;
+
+  font-style: italic;
+
+  color: #a75c57;
+
+  margin-bottom: 10px;
+}
+
+.message h2 {
+  font-family: "Playfair Display", serif;
+
+  font-size: clamp(30px, 4vw, 44px);
+
+  line-height: 1.1;
+
+  margin-bottom: 20px;
+}
+
+.message-card p:not(.script) {
+  color: #663b3b;
+
+  line-height: 1.7;
+
+  margin-bottom: 18px;
+}
+
+
+/* =========================
+   MEMORIES
+========================= */
+
+.memories {
+  background:
+    radial-gradient(circle at 50% 30%, #301c1d, #0d0809 70%);
+}
+
+.memories-content {
+  width: min(1000px, 94vw);
+
+  text-align: center;
+}
+
+.memories .script {
+  color: #e8b75f;
+
+  font-size: 20px;
+}
+
+.memories h2 {
+  font-family: "Playfair Display", serif;
+
+  font-size: clamp(35px, 5vw, 55px);
+
+  line-height: 1.1;
+
+  margin-bottom: 35px;
+}
+
+.memory-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 22px;
+
+  margin-bottom: 35px;
+}
+
+.memory-card {
+  padding: 12px 12px 20px;
+
+  background: #fff8e9;
+
+  color: #542727;
+
+  box-shadow: 0 20px 50px #0007;
+}
+
+.memory-card:nth-child(1) {
+  transform: rotate(-3deg);
+}
+
+.memory-card:nth-child(2) {
+  transform: translateY(15px) rotate(2deg);
+}
+
+.memory-card:nth-child(3) {
+  transform: rotate(-2deg);
+}
+
+.memory-card img {
+  width: 100%;
+
+  aspect-ratio: 1;
+
+  object-fit: cover;
+
+  display: block;
+
+  margin-bottom: 12px;
+}
+
+.memory-card p {
+  font-family: "Playfair Display", serif;
+
+  font-style: italic;
+}
+
+
+/* =========================
+   SPECIAL MESSAGE
+========================= */
+
+.special {
+  background:
+    radial-gradient(circle at center, #3b2021, #0a0607 75%);
+}
+
+.special-card {
+  width: min(650px, 90vw);
+
+  padding: 60px 50px;
+
+  text-align: center;
+
+  background: #fff8e9;
+
+  color: #4a2020;
+
+  box-shadow: 0 35px 100px #0008;
+}
+
+.special-card .script {
+  color: #a75c57;
+
+  font-size: 20px;
+}
+
+.special-card h2 {
+  font-family: "Playfair Display", serif;
+
+  font-size: 55px;
+
+  color: #9d3035;
+
+  margin-bottom: 25px;
+}
+
+.special-card p:not(.script) {
+  color: #663b3b;
+
+  line-height: 1.8;
+
+  margin-bottom: 16px;
+}
+
+.heart {
+  font-size: 45px;
+
+  margin: 25px 0;
+}
+
+
+/* =========================
+   CAKE
+========================= */
+
+.wish {
+  background:
+    radial-gradient(circle at 50% 45%, #211919, #090707 60%);
+  
+  text-align: center;
+}
+
+.wish > .script {
+  color: #e8b75f;
+
+  font-size: 25px;
+}
+
+.cake {
+  position: relative;
+
+  width: 260px;
+  height: 220px;
+
+  margin: 10px auto;
+}
+
+.plate {
+  position: absolute;
+
+  bottom: 5px;
+  left: 20px;
+
+  width: 220px;
+  height: 18px;
+
+  background: #e5b86d;
+
+  border-radius: 50%;
+}
+
+.cake-body {
+  position: absolute;
+
+  left: 50px;
+  bottom: 25px;
+
+  width: 160px;
+  height: 82px;
+
+  background: linear-gradient(#f4d9ad, #e7bd86);
+
+  border-radius: 8px 8px 18px 18px;
+
+  padding-top: 31px;
+
+  color: #a54b50;
+}
+
+.cake-top {
+  position: absolute;
+
+  left: 50px;
+  bottom: 88px;
+
+  width: 160px;
+  height: 38px;
+
+  background: #fff0d0;
+
+  border-radius: 50%;
+}
+
+.candle {
+  position: absolute;
+
+  bottom: 120px;
+
+  width: 12px;
+  height: 40px;
+
+  background: #e8b75f;
+
+  border-radius: 3px;
+
+  z-index: 3;
+}
+
+.candle1 {
+  left: 90px;
+}
+
+.candle2 {
+  left: 124px;
+}
+
+.candle3 {
+  left: 158px;
+}
+
+.flame {
+  position: absolute;
+
+  bottom: 158px;
+
+  width: 12px;
+  height: 21px;
+
+  background: #ffc52f;
+
+  border-radius: 50%;
+
+  box-shadow: 0 0 20px #ffb52b;
+
+  z-index: 4;
+}
+
+.flame1 {
+  left: 90px;
+}
+
+.flame2 {
+  left: 124px;
+}
+
+.flame3 {
+  left: 158px;
+}
+
+.wish h2 {
+  font-family: "Playfair Display", serif;
+
+  font-size: 30px;
+}
+
+.final {
+  color: #e8b75f;
+
+  margin-top: 10px;
+}
+
+.replay {
+  margin-top: 20px;
+
+  padding: 10px 22px;
+
+  color: #ffffffaa;
+
+  background: transparent;
+
+  border: 1px solid #ffffff35;
+
+  border-radius: 30px;
+}
+
+
+/* =========================
+   FINAL SCREEN
+========================= */
+
+.final-screen {
+  background:
+    radial-gradient(circle at center, #321d1e, #080505 75%);
+
+  text-align: center;
+}
+
+.final-content {
+  width: min(700px, 90vw);
+}
+
+.final-content .script {
+  color: #e8b75f;
+
+  font-size: 22px;
+}
+
+.final-content h1 {
+  font-family: "Playfair Display", serif;
+
+  font-size: clamp(55px, 9vw, 100px);
+
+  line-height: .9;
+
+  margin: 25px 0;
+}
+
+.final-content h1 span {
+  color: #e8b75f;
+
+  font-style: italic;
+}
+
+.final-content h2 {
+  font-family: "Playfair Display", serif;
+
+  font-size: 40px;
+
+  margin-bottom: 25px;
+}
+
+.final-content p:not(.script) {
+  color: #ffffffbb;
+
+  line-height: 1.8;
+
+  max-width: 550px;
+
+  margin: auto;
+}
+
+.final-love {
+  color: #e8b75f !important;
+
+  margin-top: 20px !important;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+  .screen {
+    padding: 20px;
+  }
+
+  .passcode {
+    flex-direction: column;
+
+    gap: 25px;
+  }
+
+  .polaroid {
+    width: 180px;
+  }
+
+  .lock-box {
+    width: 260px;
+  }
+
+  .message-card {
+    grid-template-columns: 1fr;
+
+    gap: 25px;
+
+    padding: 30px;
+  }
+
+  .message-card img {
+    width: 160px;
+
+    margin: auto;
+  }
+
+  .memory-grid {
+    grid-template-columns: 1fr;
+
+    max-width: 280px;
+
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .memory-card:nth-child(2) {
+    transform: none;
+  }
+
+  .special-card {
+    padding: 40px 25px;
+  }
+
+  .special-card h2 {
+    font-size: 42px;
+  }
+
+  .intro h1 {
+    font-size: 42px;
+  }
+}
